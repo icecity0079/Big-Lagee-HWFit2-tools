@@ -1,0 +1,70 @@
+<!-- 阅读器 v37 —— 正文严格照抄参考包 readzh.js（真机验证正常）
+     权威事实：8 个 stack.pan_line(height:37)，每行 12 个静态 text，共 96 槽位。
+     t{width:33} + t1~t12{left:0..330}定位，零 for 循环，每个 text 只放一个字。
+     不足补空字符串 ""（参考包 loadTxt 的做法）。
+     书单保持 v34 已验证结构（list-item 带背景 + 单层 text）。-->
+<div class="root">
+
+  <!-- ======== 书单（v34 已验证） ======== -->
+  <div class="listview" if="{{mode === 'list'}}">
+    <div class="pan_top">
+      <input class="text_head" type="button" value="返回" onclick="goImport" />
+    </div>
+    <list class="pan_list">
+      <list-item class="item" for="{{item in books}}" onclick="openBook({{$idx}})">
+        <text class="itm">{{item.show}}</text>
+      </list-item>
+    </list>
+    <div class="pan_bottom">
+      <input class="text_head" type="button" value="导入文本" onclick="goImport" />
+    </div>
+  </div>
+
+  <!-- ======== 正文（v37：96 静态单字 text，零循环，照抄参考包） ======== -->
+  <div class="readview" if="{{mode === 'read'}}">
+    <div class="rbar">
+      <input class="rbar-btn" type="button" value="返回" onclick="backToList" />
+      <input class="rbar-btn" type="button" value="{{page + 1}}/{{total}}" onclick="nextPage" />
+    </div>
+
+    <div class="body">
+      <div class="pan_core">
+        <stack class="pan_line">
+          <text class="t t1">{{chars[0]}}</text><text class="t t2">{{chars[1]}}</text><text class="t t3">{{chars[2]}}</text><text class="t t4">{{chars[3]}}</text><text class="t t5">{{chars[4]}}</text><text class="t t6">{{chars[5]}}</text><text class="t t7">{{chars[6]}}</text><text class="t t8">{{chars[7]}}</text><text class="t t9">{{chars[8]}}</text><text class="t t10">{{chars[9]}}</text><text class="t t11">{{chars[10]}}</text><text class="t t12">{{chars[11]}}</text>
+        </stack>
+        <stack class="pan_line">
+          <text class="t t1">{{chars[12]}}</text><text class="t t2">{{chars[13]}}</text><text class="t t3">{{chars[14]}}</text><text class="t t4">{{chars[15]}}</text><text class="t t5">{{chars[16]}}</text><text class="t t6">{{chars[17]}}</text><text class="t t7">{{chars[18]}}</text><text class="t t8">{{chars[19]}}</text><text class="t t9">{{chars[20]}}</text><text class="t t10">{{chars[21]}}</text><text class="t t11">{{chars[22]}}</text><text class="t t12">{{chars[23]}}</text>
+        </stack>
+        <stack class="pan_line">
+          <text class="t t1">{{chars[24]}}</text><text class="t t2">{{chars[25]}}</text><text class="t t3">{{chars[26]}}</text><text class="t t4">{{chars[27]}}</text><text class="t t5">{{chars[28]}}</text><text class="t t6">{{chars[29]}}</text><text class="t t7">{{chars[30]}}</text><text class="t t8">{{chars[31]}}</text><text class="t t9">{{chars[32]}}</text><text class="t t10">{{chars[33]}}</text><text class="t t11">{{chars[34]}}</text><text class="t t12">{{chars[35]}}</text>
+        </stack>
+        <stack class="pan_line">
+          <text class="t t1">{{chars[36]}}</text><text class="t t2">{{chars[37]}}</text><text class="t t3">{{chars[38]}}</text><text class="t t4">{{chars[39]}}</text><text class="t t5">{{chars[40]}}</text><text class="t t6">{{chars[41]}}</text><text class="t t7">{{chars[42]}}</text><text class="t t8">{{chars[43]}}</text><text class="t t9">{{chars[44]}}</text><text class="t t10">{{chars[45]}}</text><text class="t t11">{{chars[46]}}</text><text class="t t12">{{chars[47]}}</text>
+        </stack>
+        <stack class="pan_line">
+          <text class="t t1">{{chars[48]}}</text><text class="t t2">{{chars[49]}}</text><text class="t t3">{{chars[50]}}</text><text class="t t4">{{chars[51]}}</text><text class="t t5">{{chars[52]}}</text><text class="t t6">{{chars[53]}}</text><text class="t t7">{{chars[54]}}</text><text class="t t8">{{chars[55]}}</text><text class="t t9">{{chars[56]}}</text><text class="t t10">{{chars[57]}}</text><text class="t t11">{{chars[58]}}</text><text class="t t12">{{chars[59]}}</text>
+        </stack>
+        <stack class="pan_line">
+          <text class="t t1">{{chars[60]}}</text><text class="t t2">{{chars[61]}}</text><text class="t t3">{{chars[62]}}</text><text class="t t4">{{chars[63]}}</text><text class="t t5">{{chars[64]}}</text><text class="t t6">{{chars[65]}}</text><text class="t t7">{{chars[66]}}</text><text class="t t8">{{chars[67]}}</text><text class="t t9">{{chars[68]}}</text><text class="t t10">{{chars[69]}}</text><text class="t t11">{{chars[70]}}</text><text class="t t12">{{chars[71]}}</text>
+        </stack>
+        <stack class="pan_line">
+          <text class="t t1">{{chars[72]}}</text><text class="t t2">{{chars[73]}}</text><text class="t t3">{{chars[74]}}</text><text class="t t4">{{chars[75]}}</text><text class="t t5">{{chars[76]}}</text><text class="t t6">{{chars[77]}}</text><text class="t t7">{{chars[78]}}</text><text class="t t8">{{chars[79]}}</text><text class="t t9">{{chars[80]}}</text><text class="t t10">{{chars[81]}}</text><text class="t t11">{{chars[82]}}</text><text class="t t12">{{chars[83]}}</text>
+        </stack>
+        <stack class="pan_line">
+          <text class="t t1">{{chars[84]}}</text><text class="t t2">{{chars[85]}}</text><text class="t t3">{{chars[86]}}</text><text class="t t4">{{chars[87]}}</text><text class="t t5">{{chars[88]}}</text><text class="t t6">{{chars[89]}}</text><text class="t t7">{{chars[90]}}</text><text class="t t8">{{chars[91]}}</text><text class="t t9">{{chars[92]}}</text><text class="t t10">{{chars[93]}}</text><text class="t t11">{{chars[94]}}</text><text class="t t12">{{chars[95]}}</text>
+        </stack>
+      </div>
+      <!-- 左右滑/点热区翻页：盖在正文上参考包用 swipe -->
+      <stack class="mask">
+        <div class="zone-prev" onclick="prevPage"></div>
+        <div class="zone-next" onclick="nextPage"></div>
+      </stack>
+    </div>
+
+    <div class="rfoot">
+      <div class="up" onclick="prevPage">上一页</div>
+      <div class="down" onclick="nextPage">下一页</div>
+    </div>
+  </div>
+
+</div>

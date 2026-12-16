@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "腕上媒体"
+    },
+    {
+      "name": "MainAbility_desc",
+      "value": "腕上文本阅读与帧序列播放"
+    },
+    {
+      "name": "MainAbility_label",
+      "value": "腕上媒体"
+    }
+  ]
+}

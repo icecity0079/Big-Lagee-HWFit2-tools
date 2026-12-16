@@ -1,0 +1,181 @@
+/* 阅读器 v34 —— 书单严格照抄参考包 books.js（真机验证）
+   container  {height:100%,width:100%,flexDirection:column}
+   pan_top    {height:15%,width:100%}
+   pan_middle {flexDirection:row,height:70%,width:100%,justifyContent:center}
+   pan_bottom {height:15%,width:100%}
+   text_head  {height:80%,width:100%,justifyContent:center,textAlign:center,
+               color:0,backgroundColor:15901184}
+   pan_list   {height:100%,width:80%,flexDirection:column,alignItems:center}
+   item       {height:65,width:100%,borderRadius:12,...,backgroundColor:2631720}
+   itm        {height:38,width:100%,textOverflow:ellipsis,fontSize:30,paddingLeft:12,paddingRight:12}
+   换算：2631720=#282828  15901184=#f2a200
+*/
+.root {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  background-color: #000000;
+}
+
+/* ---------- 书单（三段 15/70/15） ---------- */
+.listview {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+}
+
+.pan_top {
+  height: 15%;
+  width: 100%;
+}
+
+.pan_bottom {
+  height: 15%;
+  width: 100%;
+}
+
+.text_head {
+  height: 80%;
+  width: 100%;
+  color: #000000;
+  background-color: #f2a200;
+  font-size: 30;
+  text-align: center;
+  border-radius: 12;
+}
+
+.pan_list {
+  height: 70%;
+  width: 92%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.item {
+  height: 65;
+  width: 100%;
+  align-items: center;
+  border-radius: 12;
+  background-color: #282828;
+  margin-bottom: 8;
+}
+
+/* ★ 单层 text + ellipsis + 参考包字号/高度配比 */
+.itm {
+  height: 38;
+  width: 100%;
+  text-overflow: ellipsis;
+  font-size: 26;
+  color: #eeeeee;
+  padding-left: 12;
+  padding-right: 12;
+}
+
+/* ---------- 正文（高度总和 <=100%） ---------- */
+.readview {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+}
+
+.rbar {
+  width: 100%;
+  height: 12%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 12;
+  padding-right: 12;
+}
+
+.rbar-btn {
+  width: 42%;
+  height: 80%;
+  color: #eeeeee;
+  background-color: #282828;
+  font-size: 26;
+  text-align: center;
+  border-radius: 10;
+}
+
+/* ===== 正文：严格照抄参考包 readzh.js 的 classSelectors ===== */
+.body {
+  width: 100%;
+  height: 76%;
+}
+
+/* pan_core{height:76%,width:100%,flex-direction:column,justify-content:center} */
+.pan_core {
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* pan_line{height:37,width:79.5%} —— 8 行，每行 12 个单字 text */
+.pan_line {
+  height: 37;
+  width: 79.5%;
+}
+
+/* t{height:100%,width:33,text-align:center} —— 单字槽位 */
+.t {
+  height: 100%;
+  width: 33;
+  text-align: center;
+  font-size: 30;
+  color: #eeeeee;
+}
+
+/* t1~t12 绝对定位：left 0/30/60/.../330（参考包逐字写死） */
+.t1{left:0}.t2{left:30}.t3{left:60}.t4{left:90}.t5{left:120}.t6{left:150}
+.t7{left:180}.t8{left:210}.t9{left:240}.t10{left:270}.t11{left:300}.t12{left:330}
+
+/* 翻页热区：盖在正文上 */
+.mask {
+  height: 100%;
+  width: 100%;
+  flex-direction: row;
+}
+
+.zone-prev {
+  width: 33%;
+  height: 100%;
+}
+
+.zone-next {
+  width: 67%;
+  height: 100%;
+}
+
+/* 底部翻页按钮：参考包 up/down */
+.rfoot {
+  width: 100%;
+  height: 12%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 12;
+  padding-right: 12;
+}
+
+.up {
+  height: 80%;
+  width: 40%;
+  font-size: 26;
+  color: #000000;
+  background-color: #f2a200;
+  text-align: center;
+  border-radius: 10;
+}
+
+.down {
+  height: 80%;
+  width: 40%;
+  font-size: 26;
+  color: #000000;
+  background-color: #f2a200;
+  text-align: center;
+  border-radius: 10;
+}

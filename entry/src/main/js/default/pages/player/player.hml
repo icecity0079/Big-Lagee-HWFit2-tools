@@ -1,0 +1,20 @@
+<!-- 序列播放 v37
+     ★ v36 整页文字空白的根因：image src="{{curSrc}}" 用数据绑定。
+       参考包所有 image src 都是静态字面量（home/index/see/vip），零绑定。
+     ★ 本版把 image 换成静态 src（写死第一帧），验证文字能否恢复。
+       若文字恢复 → 确认绑定 src 是病根，动画改用其它方式实现。
+     结构照首页 v33 已验证：单层 container + 平铺 input.button。
+-->
+<div class="container">
+
+  <input class="button" type="button" value="{{clipTitle}}" onclick="goHome" />
+
+  <image class="frame" src="/common/frames/frame_000.jpg" />
+
+  <input class="button" type="button" value="{{statusText}}" />
+
+  <input class="button long" type="button" value="{{playLabel}}" onclick="togglePlay" />
+
+  <input class="button" type="button" value="重播" onclick="restart" />
+
+</div>
