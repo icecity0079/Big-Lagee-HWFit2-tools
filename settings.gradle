@@ -1,0 +1,9 @@
+/*
+ * Gradle 多模块声明。
+ * Lite Wearable（FA 模型 / API 7）用 Gradle 体系，
+ * 不是新版的 hvigor + build-profile.json5。
+ */
+
+rootProject.name = 'fit2-lite-media'
+
+include ':entry'

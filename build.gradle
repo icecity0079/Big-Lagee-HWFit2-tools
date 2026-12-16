@@ -1,0 +1,47 @@
+/*
+ * 轻量级智能穿戴（Lite Wearable）工程 —— 根构建脚本
+ *
+ * ★ 关键：API 必须锁在 7（FA 模型 / Gradle 体系）
+ *   Fit 2 手表跑 HarmonyOS 2，API 7 是它支持的上限。
+ *   新版 DevEco Studio（API 10+）已完全移除 API 7 的 JS SDK 与 FA 模型支持，
+ *   必须用 DevEco Studio 3.0 / 3.1 打开本工程。
+ *
+ * ★ SDK：API 7 官方在线下载源已下线，本机用离线包，放在
+ *   E:\harmonyos-sdk\3.0.0\（hwsdk.dir 指向 E:\harmonyos-sdk）。
+ *   详见 README 第十一节。
+ */
+
+apply plugin: 'com.huawei.ohos.app'
+
+ohos {
+    compileSdkVersion 7
+}
+
+buildscript {
+    repositories {
+        maven {
+            url 'https://repo.huaweicloud.com/repository/maven/'
+        }
+        maven {
+            url 'https://developer.huawei.com/repo/'
+        }
+    }
+    dependencies {
+        classpath 'com.huawei.ohos:hap:2.4.4.2'
+        classpath 'com.huawei.ohos:decctest:1.0.0.6'
+    }
+}
+
+allprojects {
+    repositories {
+        maven {
+            url 'https://repo.huaweicloud.com/repository/maven/'
+        }
+        maven {
+            url 'https://developer.huawei.com/repo/'
+        }
+    }
+}
+
+// ★ 不要在这里声明 task clean —— com.huawei.ohos.app 插件已自带同名 task，
+//   重复声明会报 "Cannot add task 'clean' as a task with that name already exists"。
