@@ -2,7 +2,7 @@
 
 > 仓库：`icecity0079/Big-Lagee-HWFit2-tools`
 > 目标设备：**HUAWEI WATCH FIT 2 Lite**（Lite Wearable，336×480）
-> 当前版本：**v38**（`fit2media-install-v38.hap`，可真机安装运行）
+> 当前版本：**v40**（`fit2media-install-v40.hap`，可真机安装运行）
 > bundleName：`huawei.fit2.Big_Lagee`
 
 在手表上实现三件事：**文本阅读 + 帧序列播放 + 手机传文**。
@@ -26,13 +26,13 @@ Fit 2 属于轻量级智能穿戴（Lite Wearable），**没有视频解码器�
 
 | 环节 | 状态 |
 |---|---|
-| 源码（HML/CSS/JS/JSON） | ✅ 全量校验通过，四页 lint log=0 |
+| 源码（HML/CSS/JS/JSON） | ✅ 全量校验通过，五页 lint log=0（含诊断页） |
 | 字节码 `.bc` | ✅ 用开源 `ace-loader` 真编，5 个页面全齐 |
 | 可安装 HAP | ✅ `tools/final_pack.py` 产出，结构与可安装参考包一致度 10/10 |
 | 真机安装 | ✅ 走通（配合 AGC debug profile + 应用调测助手，绑定设备 UDID） |
 | 首页 / 书单 | ✅ 真机显示与点击正常（v33 / v34 起） |
-| 阅读正文 | ✅ v38 分页 8×12=96 字与槽位严格对齐、保留换行；翻页按钮与返回已修 |
-| 序列播放 | 🔧 v38 恢复动态 src 动画、精简按钮高度，待真机复验 |
+| 阅读正文 | ✅ v40 诊断确认 left 定位裁字，正文改为 8×12 flex 平铺（96 单字） |
+| 序列播放 | ✅ v40 帧改「PNG + .bin 成对」参考包形态（128×128，共 1.92MB） |
 | 接收文本 | 🔧 v36 压缩为 5 个平铺按钮，待真机复验 |
 | 手机传文真实收发 | ⏳ 协议两端自检通过；真机需 Wear Engine 侧配合 |
 
@@ -46,7 +46,7 @@ Fit 2 属于轻量级智能穿戴（Lite Wearable），**没有视频解码器�
 ```
 fit2-lite-media/
 ├── entry/src/main/
-│   ├── config.json                  # API 6，deviceType = liteWearable，四个页面
+│   ├── config.json                  # API 6，deviceType = liteWearable，五个页面
 │   ├── js/default/
 │   │   ├── app.js
 │   │   ├── common/
@@ -56,13 +56,14 @@ fit2-lite-media/
 │   │   │   ├── packer.js            # 文本 → 协议消息流（JS 侧）
 │   │   │   └── importer.js          # 分片 → 落盘 → 索引 → 回读
 │   │   └── pages/
-│   │       ├── index/               # 首页：三个入口按钮
-│   │       ├── reader/              # 书单 + 分页阅读（96 单字槽位）
+│   │       ├── index/               # 首页：四个入口按钮（含 D诊断页）
+│   │       ├── reader/              # 书单 + 分页阅读（96 单字 flex 平铺）
 │   │       ├── player/              # 帧序列播放器
-│   │       └── import/              # 本机自检 / 手机传文接收
+│   │       ├── import/              # 本机自检 / 手机传文接收
+│   │       └── diag/                # 渲染能力诊断页（v39 引入）
 │   └── resources/base/
 │       ├── element/string.json
-│       └── media/                   # icon.png / icon_small.png + frame_000.jpg...
+│       └── media/                   # icon.png / icon_small.png + frame_NNN.png/.bin
 ├── tools/
 │   ├── build_lite.py                # 开源 ace-loader 编译 JS → .bc
 │   ├── final_pack.py                # ★ 定稿打包：补资源/签名/生成 pack.info → HAP
@@ -77,7 +78,7 @@ fit2-lite-media/
 │   ├── AI-Passport玩法全景与Fit2可行性.md
 │   ├── 腕上阅读器-收费与传输机制分析.md
 │   └── 玩法分类全量清单.csv
-└── fit2media-install-v38.hap        # 当前可安装产物（本仓库不含，见说明）
+└── fit2media-install-v40.hap        # 当前可安装产物（本仓库不含，见说明）
 ```
 
 > 说明：`signing/` 下的 `.p12/.jks/.pem` 证书私钥、构建产物 `build/`、大体积 `.bin`/`.hap`
@@ -92,9 +93,9 @@ fit2-lite-media/
 
 **阅读 `pages/reader`**
 - 书单：`list-item` 带背景 + 单层 `<text>`（v34 起真机正常）。
-- 正文：8 行 `stack.pan_line`（每行高 37），每行 12 个静态 `<text class="t tN">{{chars[i]}}</text>`，共 **96 槽位**；`.t{width:33}` + `.t1~.t12{left:0..330}` 静态定位；不足补 `""`。**零 for 循环、零数据绑定 src**。
+- 正文：8 行 `div.rowline`（`flex-direction:row`），每行 12 个 `<text class="t">{{chars[i]}}</text>`，共 **96 槽位**，`.t{width:8%}` flex 均分；不足补 `""`。**零 for 循环、零 left 定位**。
 
-**播放 `pages/player`** — 平铺按钮 + `<image class="frame">`。v38 恢复动态 `src="{{curSrc}}"` + setInterval 逐帧切换；3 个扁平按钮（状态/播放暂停/重播），高度留余量防溢出。
+**播放 `pages/player`** — 平铺按钮 + `<image class="frame">`，动态 `src="{{curSrc}}"` + setInterval 逐帧切换。帧资源为 **PNG + 同名 `.bin` 成对**（8B 头 + BGRA 像素，128×128）。
 
 **接收 `pages/import`** — 5 个平铺按钮，合并状态/标题/消息/动作/书单字段，避免纵向溢出。
 
@@ -109,9 +110,9 @@ fit2-lite-media/
 3. **按钮要带 `background-color`**，否则渲染成灰色圆点/无字。尺寸用 `fp`，避免 `px`/纯数字。
 4. **布局宁浅勿深**：单层 container + 平铺 input 最稳；多层嵌套 + 大 padding 会把元素挤出屏幕（“完全看不到文字”就是总高超屏）。
 5. **JerryScript profile 不支持字面量正则**：出现一次会让整页 `.bc` 静默缺失，日志只有 `Failed to convert ...`。必须用 `build_lite.py` 真编才能发现。
-6. **正文照抄参考包**：`腕上阅读器.hap` 的 `readzh.js` 用 96 静态单字槽位 + 固定 left 定位，是本机唯一真机验证正常的正文方案。我们 1:1 迁移。
-7. **`<image>` 的 src 用静态字面量**：参考包所有 image 都是静态 src，零数据绑定。动态 `src="{{curSrc}}"` 疑似导致整页文字消失。
-8. **资源体积**：单帧 ≤30 KB、帧数 ≤150、HAP ≤3 MB。曾经包里混入 7.59 MB 的冗余 `frame_*.bin`，直接导致“一直处于安装完成不了”。
+6. **正文用 flex 平铺，别用 left 定位**：参考包 `readzh.js` 的 `t1~t12{left:0..330}` 在 90% 宽容器上会把第 11、12 个字推出边界裁掉。v39 诊断包实测 F4（flex 平铺）12 字全齐、P6/P7（left 定位）行尾缺字。这是「每行后几个字丢失」的真根因。
+7. **image 资源必须 PNG + `.bin` 成对**：参考包每张被 src 引用的 png 都配同名 `.bin`（8B 头 + 逐像素 BGRA），Lite 设备实际读 `.bin`。只有 `.jpg`/只有 `.png` 都会「静态与动态 src 都无图像」。动态 src 本身可用，绑定不是病根。
+8. **资源体积**：HAP ≤3 MB。288×288 的 24 个 `.bin` 共 7.59MB 会卡安装；缩到 128×128 后共 1.50MB，叠加 PNG 0.41MB，内层 2.33MB 可正常安装。
 
 ---
 
@@ -164,7 +165,7 @@ python tools/preview.py               # 生成可交互的浏览器预览页 pre
 ## 9. 已知边界
 
 - `@system.storage` 持久化、`onBackPress` 拦截、`text` 行高、`setInterval` 精度需在真机逐一确认。
-- 序列播放的动画方式尚未定案：静态 src 验证完后，需找一种不触发整页 log 的动态帧切换方案。
+- 序列播放的动画仍待真机复验：v40 已具备可显示的成对帧资源，动态 src 逐帧切换是否有效需装表确认。
 - debug profile 绑定设备 UDID，换设备需重新申请匹配 profile。
 
 > 完整历史、每条错误号的定位过程、签名 CSR/P12 的生成细节、Gradle 链踩坑，见 `README-FULL.md`。
