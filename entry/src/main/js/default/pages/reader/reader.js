@@ -34,12 +34,21 @@ function clip(s, n) {
    HML 侧静态写死 96 个 text（零 for 循环）+ t1~t12 left 定位。
    这是本机唯一真机验证能完整显示长中文正文的方案。 */
 const TEXT_SLOTS = 96;   // 8 行 × 12 列，与参考包一致
+const LINE_COLS = 12;    // 每行 12 个字，对应 t1~t12
+/**
+ * ★ v38：严格按「行 → 列」映射到 96 槽位。
+ *   pageText 是 8 行、行间 \n 分隔、每行最多 12 字。
+ *   第 r 行的第 c 个字 → chars[r*12 + c]，与 HML 的 96 个静态 text 一一对应。
+ *   这样既保留换行边界，也不再出现「144 字塞 96 槽」的丢字。
+ */
 function toLines(pageText) {
-  const flat = String(pageText == null ? '' : pageText).split('\n').join('');
+  const rows = String(pageText == null ? '' : pageText).split('\n');
   const out = [];
-  for (let i = 0; i < TEXT_SLOTS; i++) {
-    // 参考包 loadTxt：越界补 ""，正常取单字
-    out.push(i < flat.length ? flat.charAt(i) : '');
+  for (let r = 0; r < 8; r++) {
+    const row = r < rows.length ? rows[r] : '';
+    for (let c = 0; c < LINE_COLS; c++) {
+      out.push(c < row.length ? row.charAt(c) : '');
+    }
   }
   return out;
 }
@@ -236,6 +245,10 @@ export default {
     this.curText = '';
     this.chars = toLines('');
     this.page = 0;
+  },
+
+  goHome() {
+    router.replace({ uri: 'pages/index/index' });
   },
 
   goImport() {

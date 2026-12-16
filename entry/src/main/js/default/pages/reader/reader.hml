@@ -8,7 +8,7 @@
   <!-- ======== 书单（v34 已验证） ======== -->
   <div class="listview" if="{{mode === 'list'}}">
     <div class="pan_top">
-      <input class="text_head" type="button" value="返回" onclick="goImport" />
+      <input class="text_head" type="button" value="返回" onclick="goHome" />
     </div>
     <list class="pan_list">
       <list-item class="item" for="{{item in books}}" onclick="openBook({{$idx}})">
@@ -62,8 +62,8 @@
     </div>
 
     <div class="rfoot">
-      <div class="up" onclick="prevPage">上一页</div>
-      <div class="down" onclick="nextPage">下一页</div>
+      <input class="up" type="button" value="上一页" onclick="prevPage" />
+      <input class="down" type="button" value="下一页" onclick="nextPage" />
     </div>
   </div>
 

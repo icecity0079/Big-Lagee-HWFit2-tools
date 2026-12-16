@@ -2,7 +2,7 @@
  * 帧序列清单 —— 由 tools/video2frames.py 自动生成，也可手写。
  *
  * 用法：
- *   1) 把帧图放进 entry/src/main/resources/base/media/，命名 frame_000.png ...
+ *   1) 把帧图放进 entry/src/main/resources/base/media/，命名 frame_000.jpg ...
  *   2) 下面 FRAMES 数组按顺序列出，用**路径字符串**引用（见下方 ★）
  *   3) CLIP 里写标题与帧率
  *
@@ -16,7 +16,7 @@
  *       敲木鱼     资源宏 × 0    资源名 × 0      ← 已展开/用路径
  *       腕上阅读器 资源宏 × 0    资源名 × 0
  *   参考包的写法（bc 里原样可见）：
- *       _c("image",{attrs:{src:"/common/images/icon_set.png"}, ...})
+ *       _c("image",{attrs:{src:"/common/images/icon_set.jpg"}, ...})
  *   即**相对工程根的路径字符串**，不经过资源宏。本文件照此改写。
  *   路径前缀 /common/frames/ 对应 tools/build_lite.py 把 media/ 摊平到
  *   工程根后的位置；帧图在编译产物里位于 build/media/frame_NNN.jpg。

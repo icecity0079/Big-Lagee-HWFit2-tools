@@ -1,15 +1,15 @@
-/* 序列播放 v36 —— 复用首页 v33 验证样式；严格控高，元素总和 <= 82% */
+/* 序列播放 v38 —— 复用首页 v33 已验证结构，严格控高防溢出 */
 .container {
   width: 100%;
   height: 100%;
   justify-content: space-between;
   align-items: center;
   flex-direction: column;
-  padding-top: 30fp;
-  padding-bottom: 30fp;
+  padding-top: 20fp;
+  padding-bottom: 20fp;
 }
 
-/* 与首页 button 完全一致（已验证能出字） */
+/* 与首页 button 完全一致（已验证能出字：带背景色 + fp 尺寸） */
 .button {
   height: 12%;
   width: 60%;
@@ -24,7 +24,7 @@
   width: 76%;
 }
 
-/* 画面：独立给 40% 高度，不再被挤压 */
+/* 画面：40% 高度，PNG 帧，动态 src 逐帧切换 */
 .frame {
   width: 80%;
   height: 40%;
