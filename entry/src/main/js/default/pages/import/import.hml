@@ -1,0 +1,19 @@
+<!-- 接收文本 v36
+     ★ v35 失败原因：7~8 个纵向元素 + 36fp padding，总高溢出，全部被挤出屏幕
+       （用户：「完全看不到文字」）。
+     ★ 首页 v33 已真机验证：单层 container + 平铺 input.button(带背景/15%/30fp) 稳定出字。
+     本版压缩到 5 个 button，信息合并到字段，总高留足余量。
+-->
+<div class="container">
+
+  <input class="button long" type="button" value="{{statusLine}}" />
+
+  <input class="button long" type="button" value="{{title}}" />
+
+  <input class="button long" type="button" value="{{msg}}" />
+
+  <input class="button act-main" type="button" value="{{actionLabel}}" onclick="startReceive" />
+
+  <input class="button" type="button" value="{{bookLine}}" onclick="goReader" />
+
+</div>

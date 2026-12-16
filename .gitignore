@@ -1,0 +1,25 @@
+# 构建产物
+build/
+entry/build/
+.gradle/
+*.har
+# 本机配置（含 SDK 路径）
+local.properties
+# 签名材料：含私钥，绝不入库
+signing/
+*.p12
+*.jks
+*.keystore
+*.pem
+*.cer
+*.p7b
+*.p7
+# 大体积安装包与中间二进制（按需本地生成）
+*.hap
+*.bin
+# 开源编译链与临时产物
+tools/_ace-loader/
+tools/_litebuild/
+tools/_hapstage/*.hap
+
+_assemble.py

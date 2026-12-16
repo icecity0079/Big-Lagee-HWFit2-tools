@@ -1,0 +1,43 @@
+/* 首页 v33 —— 1:1 照抄参考包 home.js 的 classSelectors
+   参考包（真机验证能显示文字）：
+     container: {width:"100%",height:"100%",justifyContent:"space-between",
+                 alignItems:"center",flexDirection:"column",paddingTop:50,paddingBottom:45}
+     button:    {height:"15%",width:"50%",color:15658734,backgroundColor:2631720,
+                 "backgroundColor:active":"#dd282828"}
+     long:      {width:"75%"}
+   换算：15658734=#EEEEEE  2631720=#282828
+   ★ 关键：button 必须带 backgroundColor；尺寸用百分比；只有一层容器，无嵌套。
+*/
+
+.container {
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+  padding-top: 50fp;
+  padding-bottom: 45fp;
+}
+
+/* 版本锚点：纯绿块。参考包没有它，仅作我们确认装包的标记。 */
+.banner {
+  width: 60fp;
+  height: 12fp;
+  background-color: #00d44a;
+  border-radius: 6fp;
+}
+
+/* 与参考包 button 完全一致 */
+.button {
+  height: 15%;
+  width: 50%;
+  color: #eeeeee;
+  background-color: #282828;
+  font-size: 30fp;
+  text-align: center;
+  border-radius: 12fp;
+}
+
+.long {
+  width: 75%;
+}

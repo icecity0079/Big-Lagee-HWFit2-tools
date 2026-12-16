@@ -1,0 +1,18 @@
+<!-- 首页 v33：1:1 照抄参考包 home.js 的结构与数值
+     参考包 home.js 是本机唯一被真机验证「能显示文字」的菜单页：
+       · 单一 div.container 直接平铺 input.button，无多层嵌套
+       · button: height:"15%" width:"50%" color:15658734 backgroundColor:2631720
+       · 尺寸用 fp，不用 px / 纯数字
+     本页严格照抄：容器 flexDirection:column + paddingTop/Bottom，
+     三个 input 平铺，中间那个 .long 用 75% 宽。
+     顶部保留绿条 div 作版本锚点；文字带 A/B/C 编号便于确认。
+-->
+<div class="container">
+
+  <div class="banner"></div>
+
+  <input class="button" type="button" value="A文本阅读" onclick="goReader" />
+  <input class="button long" type="button" value="B接收文本" onclick="goImport" />
+  <input class="button" type="button" value="C序列播放" onclick="goPlayer" />
+
+</div>
