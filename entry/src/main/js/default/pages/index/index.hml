@@ -14,5 +14,6 @@
   <input class="button" type="button" value="A文本阅读" onclick="goReader" />
   <input class="button long" type="button" value="B接收文本" onclick="goImport" />
   <input class="button" type="button" value="C序列播放" onclick="goPlayer" />
+  <input class="button" type="button" value="D诊断页" onclick="goDiag" />
 
 </div>

@@ -2,7 +2,7 @@
  * 帧序列清单 —— 由 tools/video2frames.py 自动生成，也可手写。
  *
  * 用法：
- *   1) 把帧图放进 entry/src/main/resources/base/media/，命名 frame_000.jpg ...
+ *   1) 把帧图放进 entry/src/main/resources/base/media/，命名 frame_000.png ...
  *   2) 下面 FRAMES 数组按顺序列出，用**路径字符串**引用（见下方 ★）
  *   3) CLIP 里写标题与帧率
  *
@@ -19,7 +19,7 @@
  *       _c("image",{attrs:{src:"/common/images/icon_set.jpg"}, ...})
  *   即**相对工程根的路径字符串**，不经过资源宏。本文件照此改写。
  *   路径前缀 /common/frames/ 对应 tools/build_lite.py 把 media/ 摊平到
- *   工程根后的位置；帧图在编译产物里位于 build/media/frame_NNN.jpg。
+ *   工程根后的位置；帧图在编译产物里位于 build/media/frame_NNN.png。
  *
  * 资源预算（FIT 2 实测建议）：
  *   单帧 168x240 ~ 336x480，PNG/JPG，单帧 <= 30KB
@@ -34,32 +34,32 @@ export const CLIP = {
 };
 
 // 由 tools/video2frames.py 生成时会自动替换这一段。
-// 手写时按 /common/frames/frame_NNN.jpg 路径逐个列出，写法见下方。
+// 手写时按 /common/frames/frame_NNN.png 路径逐个列出，写法见下方。
 export const FRAMES = [
-  '/common/frames/frame_000.jpg',
-  '/common/frames/frame_001.jpg',
-  '/common/frames/frame_002.jpg',
-  '/common/frames/frame_003.jpg',
-  '/common/frames/frame_004.jpg',
-  '/common/frames/frame_005.jpg',
-  '/common/frames/frame_006.jpg',
-  '/common/frames/frame_007.jpg',
-  '/common/frames/frame_008.jpg',
-  '/common/frames/frame_009.jpg',
-  '/common/frames/frame_010.jpg',
-  '/common/frames/frame_011.jpg',
-  '/common/frames/frame_012.jpg',
-  '/common/frames/frame_013.jpg',
-  '/common/frames/frame_014.jpg',
-  '/common/frames/frame_015.jpg',
-  '/common/frames/frame_016.jpg',
-  '/common/frames/frame_017.jpg',
-  '/common/frames/frame_018.jpg',
-  '/common/frames/frame_019.jpg',
-  '/common/frames/frame_020.jpg',
-  '/common/frames/frame_021.jpg',
-  '/common/frames/frame_022.jpg',
-  '/common/frames/frame_023.jpg'
+  '/common/frames/frame_000.png',
+  '/common/frames/frame_001.png',
+  '/common/frames/frame_002.png',
+  '/common/frames/frame_003.png',
+  '/common/frames/frame_004.png',
+  '/common/frames/frame_005.png',
+  '/common/frames/frame_006.png',
+  '/common/frames/frame_007.png',
+  '/common/frames/frame_008.png',
+  '/common/frames/frame_009.png',
+  '/common/frames/frame_010.png',
+  '/common/frames/frame_011.png',
+  '/common/frames/frame_012.png',
+  '/common/frames/frame_013.png',
+  '/common/frames/frame_014.png',
+  '/common/frames/frame_015.png',
+  '/common/frames/frame_016.png',
+  '/common/frames/frame_017.png',
+  '/common/frames/frame_018.png',
+  '/common/frames/frame_019.png',
+  '/common/frames/frame_020.png',
+  '/common/frames/frame_021.png',
+  '/common/frames/frame_022.png',
+  '/common/frames/frame_023.png'
 ];
 
 /** 无素材时的兜底提示 */

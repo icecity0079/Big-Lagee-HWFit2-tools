@@ -35,5 +35,9 @@ export default {
 
   goPlayer() {
     router.replace({ uri: 'pages/player/player' });
+  },
+
+  goDiag() {
+    router.replace({ uri: 'pages/diag/diag' });
   }
 }

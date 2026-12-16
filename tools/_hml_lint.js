@@ -12,7 +12,7 @@ const fs = require('fs');
 process.chdir('tools/_litebuild');
 const SRC = path.resolve('..', '..', 'entry', 'src', 'main', 'js', 'default', 'pages');
 
-const pages = ['index', 'reader', 'player', 'import'];
+const pages = ['index', 'reader', 'player', 'import', 'diag'];
 let i = 0;
 
 function next() {

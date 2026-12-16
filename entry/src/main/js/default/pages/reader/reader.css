@@ -98,13 +98,15 @@
   border-radius: 10;
 }
 
-/* ===== 正文：严格照抄参考包 readzh.js 的 classSelectors ===== */
+/* ===== 正文 v40：flex 平铺（诊断包 F4 真机全齐）=====
+   弃用参考包的 stack + left 定位：left 到 300/330 时字超出 90% 容器被裁，
+   真机表现就是「每行后几个字」丢失。改为 div.rowline 行内 flex 均分。
+   width 用 8%（12×8%=96%）留出余量，字号 26 与诊断页 F4 成功值一致。 */
 .body {
   width: 100%;
   height: 76%;
 }
 
-/* pan_core{height:76%,width:100%,flex-direction:column,justify-content:center} */
 .pan_core {
   height: 100%;
   width: 100%;
@@ -113,24 +115,21 @@
   align-items: center;
 }
 
-/* pan_line{height:37,width:79.5%} —— 8 行，每行 12 个单字 text */
-.pan_line {
-  height: 37;
-  width: 79.5%;
+.rowline {
+  width: 100%;
+  height: 12%;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
 }
 
-/* t{height:100%,width:33,text-align:center} —— 单字槽位 */
 .t {
+  width: 8%;
   height: 100%;
-  width: 33;
   text-align: center;
-  font-size: 30;
+  font-size: 26;
   color: #eeeeee;
 }
-
-/* t1~t12 绝对定位：left 0/30/60/.../330（参考包逐字写死） */
-.t1{left:0}.t2{left:30}.t3{left:60}.t4{left:90}.t5{left:120}.t6{left:150}
-.t7{left:180}.t8{left:210}.t9{left:240}.t10{left:270}.t11{left:300}.t12{left:330}
 
 /* 翻页热区：盖在正文上 */
 .mask {

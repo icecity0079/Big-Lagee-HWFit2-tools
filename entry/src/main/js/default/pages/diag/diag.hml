@@ -1,0 +1,74 @@
+<!-- 诊断页：编号测试 Lite 渲染能力。用户回报"哪些编号正常"即可精准定位 -->
+<div class="root">
+
+  <!-- 顶部切组 + 返回 -->
+  <div class="navbar">
+    <input class="nav" type="button" value="1文字" onclick="g1" />
+    <input class="nav" type="button" value="2定位" onclick="g2" />
+    <input class="nav" type="button" value="3图片" onclick="g3" />
+    <input class="nav back" type="button" value="返回" onclick="goHome" />
+  </div>
+
+  <!-- ============ 组1：文字渲染 ============ -->
+  <div class="grp" if="{{grp === 1}}">
+    <text class="sec">1 文字测试</text>
+
+    <text class="lab">S1 静态字面</text>
+    <text class="item">S1 静态文字ABC</text>
+
+    <text class="lab">D2 动态绑定</text>
+    <text class="item">{{tDyn}}</text>
+
+    <text class="lab">L3 一个text放整行12字</text>
+    <text class="item">{{tLine}}</text>
+
+    <text class="lab">F4 十二个单字flex平铺(不用left)</text>
+    <div class="row">
+      <text class="ch">{{c[0]}}</text><text class="ch">{{c[1]}}</text><text class="ch">{{c[2]}}</text><text class="ch">{{c[3]}}</text><text class="ch">{{c[4]}}</text><text class="ch">{{c[5]}}</text>
+    </div>
+    <div class="row">
+      <text class="ch">{{c[6]}}</text><text class="ch">{{c[7]}}</text><text class="ch">{{c[8]}}</text><text class="ch">{{c[9]}}</text><text class="ch">{{c[10]}}</text><text class="ch">{{c[11]}}</text>
+    </div>
+
+    <text class="lab">S5 input静态value</text>
+    <input class="ibtn" type="button" value="S5 按钮有字吗" />
+  </div>
+
+  <!-- ============ 组2：单字 left 定位 ============ -->
+  <div class="grp" if="{{grp === 2}}">
+    <text class="sec">2 单字定位(测行尾丢字)</text>
+
+    <text class="lab">P6 left定位 步长30 宽33(参考包)</text>
+    <stack class="pline">
+      <text class="pch p1">{{c2[0]}}</text><text class="pch p2">{{c2[1]}}</text><text class="pch p3">{{c2[2]}}</text><text class="pch p4">{{c2[3]}}</text><text class="pch p5">{{c2[4]}}</text><text class="pch p6">{{c2[5]}}</text><text class="pch p7">{{c2[6]}}</text><text class="pch p8">{{c2[7]}}</text><text class="pch p9">{{c2[8]}}</text><text class="pch p10">{{c2[9]}}</text><text class="pch p11">{{c2[10]}}</text><text class="pch p12">{{c2[11]}}</text>
+    </stack>
+
+    <text class="lab">P7 left定位 步长26 宽26(更窄)</text>
+    <stack class="pline2">
+      <text class="qch q1">{{c2[0]}}</text><text class="qch q2">{{c2[1]}}</text><text class="qch q3">{{c2[2]}}</text><text class="qch q4">{{c2[3]}}</text><text class="qch q5">{{c2[4]}}</text><text class="qch q6">{{c2[5]}}</text><text class="qch q7">{{c2[6]}}</text><text class="qch q8">{{c2[7]}}</text><text class="qch q9">{{c2[8]}}</text><text class="qch q10">{{c2[9]}}</text><text class="qch q11">{{c2[10]}}</text><text class="qch q12">{{c2[11]}}</text>
+    </stack>
+
+    <text class="lab">P8 children写法 text内嵌单字</text>
+    <div class="row">
+      <text class="ch2">一</text><text class="ch2">二</text><text class="ch2">三</text><text class="ch2">四</text><text class="ch2">五</text><text class="ch2">六</text>
+    </div>
+  </div>
+
+  <!-- ============ 组3：图片渲染 ============ -->
+  <div class="grp" if="{{grp === 3}}">
+    <text class="sec">3 图片测试</text>
+
+    <text class="lab">I9 静态src jpg</text>
+    <image class="pic" src="/common/frames/frame_000.png" />
+
+    <text class="lab">I10 动态src jpg</text>
+    <image class="pic" src="{{imgDyn}}" />
+
+    <text class="lab">I11 静态src + 背景色</text>
+    <image class="pic bg" src="/common/frames/frame_000.png" />
+
+    <text class="lab">I12 input动态value(复现播放页)</text>
+    <input class="ibtn" type="button" value="{{tDyn}}" />
+  </div>
+
+</div>

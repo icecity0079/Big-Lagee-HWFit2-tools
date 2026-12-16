@@ -49,7 +49,7 @@ TARGET_API = 6
 SCREEN = '466*466'
 QUANT_LEVELS = 32        # 帧图像素量化级数；256 = 不量化。详见 quantize_frame()
 BUNDLE = 'huawei.fit2.Big_Lagee'
-PAGES = ['index', 'reader', 'player', 'import']
+PAGES = ['index', 'reader', 'player', 'import', 'diag']
 ICON_SMALL = 80
 ICON_MAIN = 114         # ★ 参考包实测：114x114（西窗烛/腕上阅读器）
                         #   或 216x216（敲木鱼）。我们原来是 256x256，
@@ -310,7 +310,8 @@ def rebuild_resources_index(cfg, workdir):
     dropped_frames = 0
     if os.path.isdir(med):
         for f in os.listdir(med):
-            if re.match(r'^frame_\d+\.(jpg|png)$', f):
+            # v40：帧图含 png + bin，restool 一律不许登记（含 .bin）
+            if re.match(r'^frame_\d+\.(jpg|png|bin)$', f):
                 os.remove(os.path.join(med, f))
                 dropped_frames += 1
     # config.json 用 restool 需要的形态
@@ -881,26 +882,34 @@ def main():
     #     内层 8.40 MB 时就会一直转圈不结束（reference：腕上阅读器内层 1.29 MB）。
     #   去掉 .bin 后内层降到约 0.81 MB。
     P_JSMEDIA = '/assets/js/default/common/frames'
-    have_js = {e['name'] for e in ents if e['path'] == P_JSMEDIA}
-    added_js = []
-    extra = []
+    # ★★★ v40：帧必须是「PNG + .bin 成对」，与参考包 image 形态一致 ★★★
+    #   诊断包 v39 实测 I9(静态src)/I10(动态src) 都无图像，
+    #   而参考包 assets/js/default/common/res/img/ 下每张被 src 引用的 png
+    #   都配有同名 .bin（8B 头 + BGRA 像素），Lite 设备实际读 .bin。
+    #   历史踩坑是 288×288 的 .bin 共 7.59MB 卡安装；
+    #   现在帧缩到 128×128，24 个 .bin 仅 1.50MB，成对补齐才显示得出画面。
+    #   源 HAP 是 gradle 按历史源码打的，里面只有 .jpg，
+    #   所以这里直接从**源码 resources 目录**读新生成的 .png/.bin 覆盖。
+    src_media = os.path.join(SRC_RES, 'base', 'media')
+    frame_ids = sorted(set(re.findall(r'frame_(\d+)',
+                        open(os.path.join(ROOT, 'entry', 'src', 'main', 'js',
+                             'default', 'common', 'frames', 'manifest.js'),
+                             encoding='utf-8').read())))
     for e in list(ents):
-        m = re.match(r'^(frame_\d+)\.(jpg|png)$', e['name'])
-        if not m:
-            continue
-        stem = m.group(1)
-        # ★ 只补 .jpg / .png（HML 真正引用的格式）；.bin 是冗余，见上
-        for suffix in ('.jpg', '.png'):
-            nm = stem + suffix
-            src = next((x for x in ents
-                        if x['name'] == nm and x['path'] == P_RES), None)
-            if src is None or nm in have_js:
-                continue
-            extra.append({'name': nm, 'path': P_JSMEDIA, 'data': src['data']})
-            added_js.append(nm)
+        if e['path'] == P_JSMEDIA and re.match(r'^frame_\d+\.', e['name']):
+            ents.remove(e)          # 丢掉 gradle 产物里的旧 jpg 帧
+    extra = []
+    for fid in frame_ids:
+        for suffix in ('.png', '.bin'):
+            nm = 'frame_' + fid + suffix
+            fp = os.path.join(src_media, nm)
+            if not os.path.exists(fp):
+                raise SystemExit('⑤a2 缺帧文件 %s，请先跑 _gen_frames_png_bin.py' % fp)
+            with open(fp, 'rb') as fh:
+                extra.append({'name': nm, 'path': P_JSMEDIA, 'data': fh.read()})
     ents.extend(extra)
-    print('⑤a2 JS 侧帧图  → 补 %d 个到 %s（与 HML 路径对齐）'
-          % (len(extra), P_JSMEDIA))
+    print('⑤a2 JS 侧帧图  → %d 帧 PNG+BIN 成对共 %d 个到 %s'
+          % (len(frame_ids), len(extra), P_JSMEDIA))
 
     # ---------- ⑤b 裁剪帧图冗余（修「安装卡 3 分钟」）----------
     # ★ 2026-12-15 实测：设备提示「开始安装」后转圈 3 分钟以上不结束。
@@ -935,15 +944,17 @@ def main():
           % (len(dropped), dsz, dsz / 2 ** 20, len(ents)))
     if not dropped:
         raise SystemExit('⑤b 没剔到 resources 侧帧图 —— 说明帧图根本没进包，检查 ⑤a2')
-    # ★ 2026-12-16：JS 侧现在只有 .jpg（不再有 .bin），
-    #   所以这里只校验 jpg 数量，不再要求和 .bin 等数。
-    fjpg = [e for e in ents if re.match(r'^frame_\d+\.jpg$', e['name'])
+    # ★ v40：JS 侧每帧必须 png 与 bin 成对，数量与 manifest 一致
+    fpng = [e for e in ents if re.match(r'^frame_\d+\.png$', e['name'])
             and e['path'] == P_JSMEDIA]
-    if not fjpg:
-        raise SystemExit('⑤b 裁剪后 JS 侧没有 frame_*.jpg，拒绝继续')
-    if len(fjpg) != manifest_frame_count():
-        raise SystemExit('⑤b JS 侧 jpg %d 张，与 manifest 声明的 %d 张不符'
-                         % (len(fjpg), manifest_frame_count()))
+    fbin = [e for e in ents if re.match(r'^frame_\d+\.bin$', e['name'])
+            and e['path'] == P_JSMEDIA]
+    want = manifest_frame_count()
+    if len(fpng) != want or len(fbin) != want:
+        raise SystemExit('⑤b JS 侧帧 png=%d bin=%d，manifest=%d，未成对'
+                         % (len(fpng), len(fbin), want))
+    print('⑤b 帧成对校验  → png %d / bin %d，与 manifest %d 帧一致'
+          % (len(fpng), len(fbin), want))
 
     # ---------- ⑤c 帧图量化（历史遗留，现在已无 .bin 可量化，保留空转）----------
     # ★ 2026-12-16：以前这里对 JS 侧 frame_*.bin 做 32 级量化压体积。
@@ -1192,18 +1203,20 @@ def main():
         #   两份合计 16 MB 内层 → 手表解压即卡死，表现为「一直安装中没有结果」。
         ('resources 侧无帧图', not [1 for nm_, p_, sz_, o_ in ee
                                 if re.match(r'^frame_\d+\.', nm_) and p_ == P_RES]),
-        ('JS 侧帧 jpg 齐全', len([1 for nm_, p_, sz_, o_ in ee
-                              if re.match(r'^frame_\d+\.jpg$', nm_)
+        # ★★★ v40 定案：帧必须 PNG + .bin 成对 ★★★
+        #   诊断包 I9/I10 都无图 → 参考包每张 src 引用的 png 都配 .bin，
+        #   Lite 设备读 .bin 像素。历史 7.59MB bin 卡安装是因为 288×288 太大，
+        #   现在 128×128 共 1.50MB，成对补齐才显示画面。
+        ('JS 侧帧 png 齐全', len([1 for nm_, p_, sz_, o_ in ee
+                              if re.match(r'^frame_\d+\.png$', nm_)
                               and p_ == '/assets/js/default/common/frames'])
          == manifest_frame_count()),
-        # ★★★ 2026-12-16 定案：JS 侧**只许有 jpg/png，不许有 .bin** ★★★
-        #   上两轮给每帧同时补了 .jpg 和 .bin，24 个 .bin 合计 7.59 MB，
-        #   而 HML/JS 全程只引用 .jpg（FRAMES 里全是 .jpg）。
-        #   这 7.59 MB 纯冗余，让内层涨到 8.40 MB → 手表解压卡死
-        #   →「一直处于安装中，完成不了」。
-        #   现在改成反向守门：出现任何 frames/*.bin 就是回归，直接报红。
-        ('JS 侧无冗余帧 bin', not [1 for nm_, p_, sz_, o_ in ee
+        ('JS 侧帧 bin 成对', len([1 for nm_, p_, sz_, o_ in ee
                               if re.match(r'^frame_\d+\.bin$', nm_)
+                              and p_ == '/assets/js/default/common/frames'])
+         == manifest_frame_count()),
+        ('JS 侧无旧 jpg 帧', not [1 for nm_, p_, sz_, o_ in ee
+                              if re.match(r'^frame_\d+\.jpg$', nm_)
                               and p_ == '/assets/js/default/common/frames']),
         # ★ 内层体积守门员：手表要先解压整个内层才装，太大就卡死。
         #   参考包内层实测：腕上阅读器 1.29 MB、我要敲木鱼 8.03 MB。

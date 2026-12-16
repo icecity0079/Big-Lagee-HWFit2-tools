@@ -37,7 +37,8 @@
           "pages/index/index",
           "pages/reader/reader",
           "pages/player/player",
-          "pages/import/import"
+          "pages/import/import",
+          "pages/diag/diag"
         ]
       }
     ]

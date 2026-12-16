@@ -46,7 +46,7 @@ ACE_HOME = os.path.join(ROOT, 'tools', '_ace-loader')
 ACE_SRC = os.path.join(ACE_HOME, 'ace-loader')
 STAGE = os.path.join(ROOT, 'tools', '_litebuild')
 
-PAGES = ['index', 'reader', 'player', 'import']
+PAGES = ['index', 'reader', 'player', 'import', 'diag']
 JRRY = b'JRRY'
 
 
