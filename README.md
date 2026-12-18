@@ -2,7 +2,7 @@
 
 > 仓库：`icecity0079/Big-Lagee-HWFit2-tools`
 > 目标设备：**HUAWEI WATCH FIT 2 Lite**（Lite Wearable，336×480）
-> 当前版本：**v40**（`fit2media-install-v40.hap`，可真机安装运行）
+> 当前版本：**v42**（`fit2media-install-v42.hap`，可真机安装运行）
 > bundleName：`huawei.fit2.Big_Lagee`
 
 在手表上实现三件事：**文本阅读 + 帧序列播放 + 手机传文**。
@@ -31,8 +31,8 @@ Fit 2 属于轻量级智能穿戴（Lite Wearable），**没有视频解码器�
 | 可安装 HAP | ✅ `tools/final_pack.py` 产出，结构与可安装参考包一致度 10/10 |
 | 真机安装 | ✅ 走通（配合 AGC debug profile + 应用调测助手，绑定设备 UDID） |
 | 首页 / 书单 | ✅ 真机显示与点击正常（v33 / v34 起） |
-| 阅读正文 | ✅ v40 诊断确认 left 定位裁字，正文改为 8×12 flex 平铺（96 单字） |
-| 序列播放 | ✅ v40 帧改「PNG + .bin 成对」参考包形态（128×128，共 1.92MB） |
+| 阅读正文 | 🔧 v42 正文改为「8 个独立变量 + text-align:left + 去空格」，真机复验中（详见 §5 v42） |
+| 序列播放 | ✅ v41 起动画 + 按钮文字真机均正常（PNG+.bin 帧 + value 字间空格） |
 | 接收文本 | 🔧 v36 压缩为 5 个平铺按钮，待真机复验 |
 | 手机传文真实收发 | ⏳ 协议两端自检通过；真机需 Wear Engine 侧配合 |
 
@@ -113,6 +113,13 @@ fit2-lite-media/
 6. **正文用 flex 平铺，别用 left 定位**：参考包 `readzh.js` 的 `t1~t12{left:0..330}` 在 90% 宽容器上会把第 11、12 个字推出边界裁掉。v39 诊断包实测 F4（flex 平铺）12 字全齐、P6/P7（left 定位）行尾缺字。这是「每行后几个字丢失」的真根因。
 7. **image 资源必须 PNG + `.bin` 成对**：参考包每张被 src 引用的 png 都配同名 `.bin`（8B 头 + 逐像素 BGRA），Lite 设备实际读 `.bin`。只有 `.jpg`/只有 `.png` 都会「静态与动态 src 都无图像」。动态 src 本身可用，绑定不是病根。
 8. **资源体积**：HAP ≤3 MB。288×288 的 24 个 `.bin` 共 7.59MB 会卡安装；缩到 128×128 后共 1.50MB，叠加 PNG 0.41MB，内层 2.33MB 可正常安装。
+
+9. **正文「间隔丢字」= text-align:center + 数组下标绑定 + 空格挤占**（v42 定案）：这是与第 6 条（行尾裁字）不同的另一种丢字。
+   - 唯一真机全齐的样本是诊断页 **L3**：一个 `<text>` 放整行 12 字、`text-align:left`、`padding-left:8`、`font-size:26fp`、绑定**简单变量** `{{tLine}}`。
+   - v41 正文看似同配方，但用了 `text-align:center` + 数组下标 `{{lines[n]}}`，且正文文本含半角空格（如“屏幕只有 1.74 英寸”）——真机即「间隔丢字」。
+   - 参考包 `readzh.js` 的 `loadTxt()` 专门**折叠空格**（空格不占槽位），侧面印证空格在 Lite 上会挤占字宽、把后面的字顶出容器。
+   - **v42 修复**：正文改 8 个独立变量 `{{l0}}`…`{{l7}}`（照抄 L3 的简单变量绑定）+ `text-align:left`/`padding-left:8` + JS 侧 `row.split(' ').join('')` 去空格 + 移除透明 mask 热区 stack（减少布局干扰）。
+   - ★ 结论：Lite 上「一行多字」要用**简单变量 + left 对齐 + 去空格**，不要用数组下标 + center + 带空格。
 
 ---
 
