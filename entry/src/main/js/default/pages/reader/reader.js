@@ -64,7 +64,11 @@ function toRowStrings(pageText) {
   const rows = String(pageText == null ? '' : pageText).split('\n');
   const out = [];
   for (let r = 0; r < 8; r++) {
-    out.push(r < rows.length ? rows[r] : '');
+    var row = r < rows.length ? rows[r] : '';
+    // ★ v42：参考包 loadTxt 对空格折叠(空格不占槽位)。Lite 上 text 里的空格会挤占字宽，
+    //   把后面的字顶出容器 → 真机表现为『间隔丢字』。这里统一去掉半角空格。
+    row = row.split(' ').join('');
+    out.push(row);
   }
   return out;
 }
@@ -82,7 +86,8 @@ export default {
             '', '', '', '', '', '', '', '', '', '', '', '',
             '', '', '', '', '', '', '', '', '', '', '', '',
             '', '', '', '', '', '', '', '', '', '', '', '', ''],  // ★ 96 槽位，照抄参考包初始 txts
-    lines: ['', '', '', '', '', '', '', ''],  // ★ v41：8 行整行文字
+    lines: ['', '', '', '', '', '', '', ''],  // 兼容保留
+    l0: '', l1: '', l2: '', l3: '', l4: '', l5: '', l6: '', l7: '',  // ★ v42：8 个独立变量（照抄诊断页 L3 的简单变量绑定）
     page: 0,
     total: 1,
     curTitle: '',
@@ -227,7 +232,11 @@ export default {
     if (p < 0 || (this._pages.length && p >= this._pages.length)) return;
     this.page = p;
     this.curText = this._pages[p] == null ? '' : this._pages[p];
-    this.lines = toRowStrings(this.curText);   // ★ v41：整行渲染
+    this.lines = toRowStrings(this.curText);
+    // ★ v42：诊断页 L3 用 {{tLine}} 简单变量真机全齐；数组下标 {{lines[n]}} 会间隔丢字。
+    var _ls = this.lines;
+    this.l0=_ls[0]; this.l1=_ls[1]; this.l2=_ls[2]; this.l3=_ls[3];
+    this.l4=_ls[4]; this.l5=_ls[5]; this.l6=_ls[6]; this.l7=_ls[7];
     this.chars = toLines(this.curText);        // 保留兼容
   },
 
@@ -262,6 +271,7 @@ export default {
     this._pages = [];
     this.curText = '';
     this.lines = ['', '', '', '', '', '', '', ''];
+    this.l0=this.l1=this.l2=this.l3=this.l4=this.l5=this.l6=this.l7='';
     this.chars = toLines('');
     this.page = 0;
   },
