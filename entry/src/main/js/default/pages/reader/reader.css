@@ -117,10 +117,14 @@
 
 /* ★ v41：每行一个 text 占满宽度（诊断页 L3 真机全齐配方）。
    12 字×26fp=312px < 336px 屏宽，留余量；8 行均分正文高度。 */
+/* ★ v42：1:1 照抄诊断页 L3 真机全齐配方
+   诊断页 L3 (.item) = width:100% / text-align:left / padding-left:8 / font-size:26fp → 真机 12 字全齐
+   正文 v41 用 text-align:center → 间隔丢字。唯一差异就是 center vs left，改回 left。 */
 .t {
   width: 100%;
   height: 12.5%;
-  text-align: center;
+  text-align: left;
+  padding-left: 8;
   font-size: 26fp;
   color: #eeeeee;
 }
