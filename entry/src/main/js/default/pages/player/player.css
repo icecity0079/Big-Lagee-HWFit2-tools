@@ -11,11 +11,11 @@
 
 /* 与首页 button 完全一致（已验证能出字：带背景色 + fp 尺寸） */
 .button {
-  height: 12%;
+  height: 15%;
   width: 60%;
   color: #eeeeee;
   background-color: #282828;
-  font-size: 28fp;
+  font-size: 30fp;
   text-align: center;
   border-radius: 12fp;
 }
@@ -24,9 +24,9 @@
   width: 76%;
 }
 
-/* 画面：40% 高度，PNG 帧，动态 src 逐帧切换 */
+/* 画面：30% 高度，PNG+.bin 帧（v40 真机动画已验证），动态 src 逐帧切换 */
 .frame {
-  width: 80%;
-  height: 40%;
+  width: 76%;
+  height: 30%;
   background-color: #101010;
 }

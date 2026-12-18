@@ -3,10 +3,10 @@
 
   <!-- 顶部切组 + 返回 -->
   <div class="navbar">
-    <input class="nav" type="button" value="1文字" onclick="g1" />
-    <input class="nav" type="button" value="2定位" onclick="g2" />
-    <input class="nav" type="button" value="3图片" onclick="g3" />
-    <input class="nav back" type="button" value="返回" onclick="goHome" />
+    <input class="nav" type="button" value="1 文字" onclick="g1" />
+    <input class="nav" type="button" value="2 定位" onclick="g2" />
+    <input class="nav" type="button" value="3 图片" onclick="g3" />
+    <input class="nav back" type="button" value="返 回" onclick="goHome" />
   </div>
 
   <!-- ============ 组1：文字渲染 ============ -->

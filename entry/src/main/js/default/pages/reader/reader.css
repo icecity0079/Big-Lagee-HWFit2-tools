@@ -39,7 +39,7 @@
   width: 100%;
   color: #000000;
   background-color: #f2a200;
-  font-size: 30;
+  font-size: 30fp;
   text-align: center;
   border-radius: 12;
 }
@@ -65,7 +65,7 @@
   height: 38;
   width: 100%;
   text-overflow: ellipsis;
-  font-size: 26;
+  font-size: 26fp;
   color: #eeeeee;
   padding-left: 12;
   padding-right: 12;
@@ -93,7 +93,7 @@
   height: 80%;
   color: #eeeeee;
   background-color: #282828;
-  font-size: 26;
+  font-size: 26fp;
   text-align: center;
   border-radius: 10;
 }
@@ -115,19 +115,13 @@
   align-items: center;
 }
 
-.rowline {
-  width: 100%;
-  height: 12%;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-}
-
+/* ★ v41：每行一个 text 占满宽度（诊断页 L3 真机全齐配方）。
+   12 字×26fp=312px < 336px 屏宽，留余量；8 行均分正文高度。 */
 .t {
-  width: 8%;
-  height: 100%;
+  width: 100%;
+  height: 12.5%;
   text-align: center;
-  font-size: 26;
+  font-size: 26fp;
   color: #eeeeee;
 }
 
@@ -162,7 +156,7 @@
 .up {
   height: 80%;
   width: 40%;
-  font-size: 26;
+  font-size: 26fp;
   color: #000000;
   background-color: #f2a200;
   text-align: center;
@@ -172,7 +166,7 @@
 .down {
   height: 80%;
   width: 40%;
-  font-size: 26;
+  font-size: 26fp;
   color: #000000;
   background-color: #f2a200;
   text-align: center;

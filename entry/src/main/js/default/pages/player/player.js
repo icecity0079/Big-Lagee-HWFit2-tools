@@ -15,7 +15,7 @@ export default {
     playing: false,
     progressW: 0,
     emptyHint: EMPTY_HINT,
-    playLabel: '播放',         // ★ 预置字符串，避免模板里用三元（Lite 对三元 value 支持不稳）
+    playLabel: '播 放',         // ★ 预置字符串，避免模板里用三元（Lite 对三元 value 支持不稳）
     statusText: '0/0 · 0fps'   // ★ 合并帧数与帧率到一个字段，减少纵向元素数
   },
 
@@ -56,7 +56,7 @@ export default {
   start() {
     this.stop();
     this.playing = true;
-    this.playLabel = '暂停';
+    this.playLabel = '暂 停';
     const self = this;
     const interval = Math.max(40, Math.round(1000 / this.fps));
     this._timer = setInterval(function () {
@@ -70,7 +70,7 @@ export default {
       this._timer = null;
     }
     this.playing = false;
-    this.playLabel = '播放';
+    this.playLabel = '播 放';
   },
 
   advance() {

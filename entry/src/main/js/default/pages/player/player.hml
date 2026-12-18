@@ -12,6 +12,6 @@
 
   <input class="button long" type="button" value="{{playLabel}}" onclick="togglePlay" />
 
-  <input class="button" type="button" value="重播" onclick="restart" />
+  <input class="button" type="button" value="重 播" onclick="restart" />
 
 </div>

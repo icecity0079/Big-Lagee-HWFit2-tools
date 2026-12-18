@@ -53,6 +53,22 @@ function toLines(pageText) {
   return out;
 }
 
+/**
+ * ★ v41：每行一个 text 放 12 字（诊断页 L3 真机全齐的配方）。
+ *   v40 把每行拆成 12 个 8% 宽单字，8%×336=26.9px 刚好塞 26fp 字，
+ *   无余量 → 真机「间隔丢字」。改为每行一个 text 占满 100% 宽，
+ *   12 字×26fp=312px < 336px，留 24px 余量，一次渲染整行不丢字。
+ *   返回 8 行字符串，空行补 ''。
+ */
+function toRowStrings(pageText) {
+  const rows = String(pageText == null ? '' : pageText).split('\n');
+  const out = [];
+  for (let r = 0; r < 8; r++) {
+    out.push(r < rows.length ? rows[r] : '');
+  }
+  return out;
+}
+
 export default {
   data: {
     mode: 'list',
@@ -66,6 +82,7 @@ export default {
             '', '', '', '', '', '', '', '', '', '', '', '',
             '', '', '', '', '', '', '', '', '', '', '', '',
             '', '', '', '', '', '', '', '', '', '', '', '', ''],  // ★ 96 槽位，照抄参考包初始 txts
+    lines: ['', '', '', '', '', '', '', ''],  // ★ v41：8 行整行文字
     page: 0,
     total: 1,
     curTitle: '',
@@ -210,7 +227,8 @@ export default {
     if (p < 0 || (this._pages.length && p >= this._pages.length)) return;
     this.page = p;
     this.curText = this._pages[p] == null ? '' : this._pages[p];
-    this.chars = toLines(this.curText);
+    this.lines = toRowStrings(this.curText);   // ★ v41：整行渲染
+    this.chars = toLines(this.curText);        // 保留兼容
   },
 
   saveLast(id) {
@@ -243,6 +261,7 @@ export default {
     this.mode = 'list';
     this._pages = [];
     this.curText = '';
+    this.lines = ['', '', '', '', '', '', '', ''];
     this.chars = toLines('');
     this.page = 0;
   },
