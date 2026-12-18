@@ -31,20 +31,15 @@
 
     <div class="body">
       <div class="pan_core">
-        <text class="t">{{lines[0]}}</text>
-        <text class="t">{{lines[1]}}</text>
-        <text class="t">{{lines[2]}}</text>
-        <text class="t">{{lines[3]}}</text>
-        <text class="t">{{lines[4]}}</text>
-        <text class="t">{{lines[5]}}</text>
-        <text class="t">{{lines[6]}}</text>
-        <text class="t">{{lines[7]}}</text>
+        <text class="t">{{l0}}</text>
+        <text class="t">{{l1}}</text>
+        <text class="t">{{l2}}</text>
+        <text class="t">{{l3}}</text>
+        <text class="t">{{l4}}</text>
+        <text class="t">{{l5}}</text>
+        <text class="t">{{l6}}</text>
+        <text class="t">{{l7}}</text>
       </div>
-      <!-- 左右滑/点热区翻页 -->
-      <stack class="mask">
-        <div class="zone-prev" onclick="prevPage"></div>
-        <div class="zone-next" onclick="nextPage"></div>
-      </stack>
     </div>
 
     <div class="rfoot">
